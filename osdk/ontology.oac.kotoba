@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-tun
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tunmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-tun")
+  (:iri-base "https://itonami.cloud/ns/tun-market-entry-compliance#")
+
+  (class :tun-market-entry-compliance/MarketEntryEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:tun-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tun-market-entry-compliance/entityId)
+    (:required [:tun-market-entry-compliance/entityId :tun-market-entry-compliance/legalName :tun-market-entry-compliance/iso3166Code :tun-market-entry-compliance/registrationDate :tun-market-entry-compliance/complianceStatus :tun-market-entry-compliance/isSme :tun-market-entry-compliance/registryId])
+    (:invariant "An entity must traverse all non-terminal phases in sequence order before reaching a terminal phase; no phase may be skipped.")
+    (:meaning "governs"))
+
+  (class :tun-market-entry-compliance/StatuteRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:tun-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tun-market-entry-compliance/statuteId)
+    (:required [:tun-market-entry-compliance/statuteId :tun-market-entry-compliance/statuteTitle :tun-market-entry-compliance/sourceUrl :tun-market-entry-compliance/retrievedAt :tun-market-entry-compliance/verificationStatus :tun-market-entry-compliance/effectiveDate :tun-market-entry-compliance/entityId])
+    (:invariant "Every statute record must have a non-null sourceUrl and retrievedAt timestamp; records without verified provenance cannot inform governance")
+    (:meaning "invariant"))
+
+  (class :tun-market-entry-compliance/CultureCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:tun-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tun-market-entry-compliance/catalogEntryId)
+    (:required [:tun-market-entry-compliance/catalogEntryId :tun-market-entry-compliance/category :tun-market-entry-compliance/name :tun-market-entry-compliance/summary :tun-market-entry-compliance/sourceUrl :tun-market-entry-compliance/retrievedAt])
+    (:invariant "No culture catalog entry may exist without a sourceUrl that was actually fetched and read; entries not present in the catalog have no spec-b")
+    (:meaning "invariant"))
+
+  (class :tun-market-entry-compliance/MarketEntryPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:tun-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tun-market-entry-compliance/phaseId)
+    (:required [:tun-market-entry-compliance/phaseId :tun-market-entry-compliance/phaseName :tun-market-entry-compliance/sequenceOrder :tun-market-entry-compliance/isTerminal :tun-market-entry-compliance/governorPolicy :tun-market-entry-compliance/entityId])
+    (:invariant "A binding governance directive must be issued before the associated phase transition can be executed; non-binding directives are advisory on")
+    (:meaning "governs"))
+
+  (class :tun-market-entry-compliance/ComplianceRegistry
+    (:extends [:kotoba/Resource])
+    (:implements [:tun-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tun-market-entry-compliance/registryId)
+    (:required [:tun-market-entry-compliance/registryId :tun-market-entry-compliance/registryName :tun-market-entry-compliance/totalEntities :tun-market-entry-compliance/lastSyncedAt :tun-market-entry-compliance/isActive])
+    (:invariant "The compliance registry totalEntities count must equal the count of distinct MarketEntryEntity records linked via registryTracksEntity at th")
+    (:meaning "invariant"))
+
+  (class :tun-market-entry-compliance/GovernanceDirective
+    (:extends [:kotoba/Resource])
+    (:implements [:tun-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tun-market-entry-compliance/directiveId)
+    (:required [:tun-market-entry-compliance/directiveId :tun-market-entry-compliance/directiveType :tun-market-entry-compliance/issuedAt :tun-market-entry-compliance/rationale :tun-market-entry-compliance/isBinding :tun-market-entry-compliance/phaseId :tun-market-entry-compliance/statuteId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A governance directive issued by the market-entry compliance governor to control entity processing or phase transitions."))
+
+  (relation :tun-market-entry-compliance/entityHasStatute
+    (:from :tun-market-entry-compliance/MarketEntryEntity)
+    (:to :tun-market-entry-compliance/StatuteRecord)
+    (:foreign-key :tun-market-entry-compliance/entityId))
+
+  (relation :tun-market-entry-compliance/entityInPhase
+    (:from :tun-market-entry-compliance/MarketEntryEntity)
+    (:to :tun-market-entry-compliance/MarketEntryPhase)
+    (:foreign-key :tun-market-entry-compliance/entityId))
+
+  (relation :tun-market-entry-compliance/phaseGovernedByDirective
+    (:from :tun-market-entry-compliance/MarketEntryPhase)
+    (:to :tun-market-entry-compliance/GovernanceDirective)
+    (:foreign-key :tun-market-entry-compliance/phaseId))
+
+  (relation :tun-market-entry-compliance/registryTracksEntity
+    (:from :tun-market-entry-compliance/ComplianceRegistry)
+    (:to :tun-market-entry-compliance/MarketEntryEntity)
+    (:foreign-key :tun-market-entry-compliance/registryId))
+
+  (relation :tun-market-entry-compliance/statuteInformsDirective
+    (:from :tun-market-entry-compliance/StatuteRecord)
+    (:to :tun-market-entry-compliance/GovernanceDirective)
+    (:foreign-key :tun-market-entry-compliance/statuteId))
+
+  (action :tun-market-entry-compliance/register-market-entry-entity
+    (:target :tun-market-entry-compliance/MarketEntryEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new market-entry entity record and initiates the compliance pipeline."))
+
+  (action :tun-market-entry-compliance/verify-statute-source
+    (:target :tun-market-entry-compliance/StatuteRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a statute record as verified after confirming the source URL was fetched and read."))
+
+  (action :tun-market-entry-compliance/advance-entity-phase
+    (:target :tun-market-entry-compliance/MarketEntryEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a market-entry entity to the next phase in the compliance pipeline."))
+
+  (action :tun-market-entry-compliance/issue-governance-directive
+    (:target :tun-market-entry-compliance/GovernanceDirective)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a binding or non-binding directive to control entity processing or phase transitions."))
+
+  (action :tun-market-entry-compliance/sync-compliance-registry
+    (:target :tun-market-entry-compliance/ComplianceRegistry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Synchronizes the compliance registry with the latest entity state from the store."))
+
+  (action :tun-market-entry-compliance/add-culture-catalog-entry
+    (:target :tun-market-entry-compliance/CultureCatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a new entry to the national regional-culture catalog with mandatory source citation."))
+
+)
