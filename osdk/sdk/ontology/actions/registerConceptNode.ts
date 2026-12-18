@@ -8,13 +8,31 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace registerMarketEntryEntity {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    complianceStatus: {
-      displayName: 'ComplianceStatus';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -29,12 +47,6 @@ export namespace registerMarketEntryEntity {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,32 +59,32 @@ export namespace registerMarketEntryEntity {
       nullable: false;
       type: 'string';
     };
-    iso3166Code: {
-      displayName: 'Iso3166Code';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    isSme: {
-      displayName: 'IsSme';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    legalName: {
-      displayName: 'LegalName';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    registrationDate: {
-      displayName: 'RegistrationDate';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
-    registryId: {
-      displayName: 'RegistryId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,30 +104,34 @@ export namespace registerMarketEntryEntity {
   };
 
   /**
-   * Creates a new market-entry entity record and initiates the compliance pipeline.
+   * Deterministically register a ISO3166-TUN concept node from the official codebook.
    */
   export interface Params {
-    readonly complianceStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly iso3166Code: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly isSme?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly legalName: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly registrationDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly registryId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace registerMarketEntryEntity {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new market-entry entity record and initiates the compliance pipeline.
+     * Deterministically register a ISO3166-TUN concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: registerMarketEntryEntity.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<registerMarketEntryEntity.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a new market-entry entity record and initiates the compliance pipeline.
+ * Deterministically register a ISO3166-TUN concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [complianceStatus]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} iso3166Code
- * @param {ActionParam.PrimitiveType<"boolean">} [isSme]
- * @param {ActionParam.PrimitiveType<"string">} legalName
- * @param {ActionParam.PrimitiveType<"timestamp">} registrationDate
- * @param {ActionParam.PrimitiveType<"string">} [registryId]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface registerMarketEntryEntity extends ActionDefinition<registerMarketEntryEntity.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'registerMarketEntryEntity';
-    description: 'Creates a new market-entry entity record and initiates the compliance pipeline.';
-    displayName: 'Register Market-Entry Entity';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISO3166-TUN concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      MarketEntryEntity: {
+      Iso3166TunConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: registerMarketEntryEntity.ParamsDefinition;
-    rid: 'ri.action.register-market-entry-entity';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'register-market-entry-entity';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: registerMarketEntryEntity.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'registerMarketEntryEntity';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'register-market-entry-entity';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const registerMarketEntryEntity: registerMarketEntryEntity = {
-  apiName: 'registerMarketEntryEntity',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'register-market-entry-entity',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

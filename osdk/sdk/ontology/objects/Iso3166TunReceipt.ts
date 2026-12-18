@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryPhase } from './MarketEntryPhase.js';
-import type { StatuteRecord } from './StatuteRecord.js';
+import type { Iso3166TunSchemeEntry } from './Iso3166TunSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,46 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernanceDirective {
+export namespace Iso3166TunReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'directiveId'
-    | 'directiveType'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isBinding'
-    | 'issuedAt'
-    | 'phaseId'
-    | 'rationale'
-    | 'statuteId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly phases: $SingleLinkAccessor<MarketEntryPhase>;
-    readonly statuteRecords: $SingleLinkAccessor<StatuteRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166TunSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DirectiveId'
-     */
-    readonly directiveId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'DirectiveType'
-     */
-    readonly directiveType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +70,39 @@ export namespace GovernanceDirective {
     /**
      *   property status: active
      *
-     *   display name: 'IsBinding'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isBinding: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly issuedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Rationale'
+     *   display name: 'RootCid'
      */
-    readonly rationale: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatuteId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly statuteId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace GovernanceDirective {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernanceDirective, GovernanceDirective.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166TunReceipt, Iso3166TunReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernanceDirective.Props = keyof GovernanceDirective.Props,
-  > = $Osdk.Instance<GovernanceDirective, OPTIONS, K>;
+    K extends keyof Iso3166TunReceipt.Props = keyof Iso3166TunReceipt.Props,
+  > = $Osdk.Instance<Iso3166TunReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernanceDirective.Props = keyof GovernanceDirective.Props,
+    K extends keyof Iso3166TunReceipt.Props = keyof Iso3166TunReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernanceDirective extends $ObjectTypeDefinition {
+export interface Iso3166TunReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernanceDirective';
-  primaryKeyApiName: 'directiveId';
+  apiName: 'Iso3166TunReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernanceDirective.ObjectSet;
-    props: GovernanceDirective.Props;
-    linksType: GovernanceDirective.Links;
-    strictProps: GovernanceDirective.StrictProps;
-    requiredProps: 'directiveId';
-    apiName: 'GovernanceDirective';
-    description: 'A governance directive issued by the market-entry compliance governor to control entity processing or phase transitions.';
-    displayName: 'Governance Directive';
+    objectSet: Iso3166TunReceipt.ObjectSet;
+    props: Iso3166TunReceipt.Props;
+    linksType: Iso3166TunReceipt.Links;
+    strictProps: Iso3166TunReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166TunReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-TUN.';
+    displayName: 'ISO3166-TUN Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,37 +160,30 @@ export interface GovernanceDirective extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      phases: $ObjectMetadata.Link<MarketEntryPhase, false>;
-      statuteRecords: $ObjectMetadata.Link<StatuteRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166TunSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'directiveId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DirectiveId'
-       */
-      directiveId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DirectiveType'
-       */
-      directiveType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +205,39 @@ export interface GovernanceDirective extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBinding'
+       *   display name: 'OntologyVerificationState'
        */
-      isBinding: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuedAt'
+       *   display name: 'ReceiptId'
        */
-      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Rationale'
+       *   display name: 'RootCid'
        */
-      rationale: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteId'
+       *   display name: 'SchemeEntryId'
        */
-      statuteId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface GovernanceDirective extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernanceDirective';
+    rid: 'ri.Iso3166TunReceipt';
     status: 'ACTIVE';
-    titleProperty: 'directiveId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernanceDirective = {
+export const Iso3166TunReceipt = {
   type: 'object',
-  apiName: 'GovernanceDirective',
+  apiName: 'Iso3166TunReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'directiveId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernanceDirective',
+    rid: 'ri.Iso3166TunReceipt',
   },
-} satisfies GovernanceDirective & { internalDoNotUseMetadata: { rid: string } } as GovernanceDirective;
+} satisfies Iso3166TunReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166TunReceipt;
